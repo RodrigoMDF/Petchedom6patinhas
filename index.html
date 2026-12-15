@@ -1,1 +1,423 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pet Dom Seis Patinhas | Pet Shop, Estética, Clínica e Hotel • Petrópolis, RJ</title>
+<meta name="description" content="Banho e tosa especializado, clínica veterinária, hotel, creche e cuidados de excelência para cães e gatos em Petrópolis, RJ e unidades itinerantes.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E293B">
+<meta property="og:title" content="Pet Dom Seis Patinhas | Pet Shop, Estética e Clínica">
+<meta property="og:description" content="Cuidado de excelência para o seu pet em Petrópolis e região. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','sans-serif'],serif:['Playfair Display','serif']},colors:{pet:{navy:'#1E293B',dark:'#0F172A',orange:'#F97316',amber:'#EA580C',cream:'#FFFBF7',teal:'#0D9488',gray:'#64748B'}}}}}
+</script>
+<style>
+*{-webkit-tap-highlight-color:transparent}
+body{background:#0F172A;color:#F8FAFC;overflow-x:hidden;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+@media(min-width:1024px){body{padding-bottom:2.5rem}}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#1E293B,#0F172A 50%,#090D16)}
+.rays{position:fixed;inset:-20% -20% auto;height:80vh;z-index:0;pointer-events:none;background:conic-gradient(from 155deg at 50% -10%,transparent 0,rgba(249,115,22,.08) 18deg,transparent 36deg,rgba(13,148,136,.06) 54deg,transparent 75deg);animation:sway 10s ease-in-out infinite alternate}
+@keyframes sway{to{opacity:.6}}
+.card{background:rgba(30,41,59,.85);border:1px solid rgba(249,115,22,.25);border-radius:1.5rem;box-shadow:0 18px 36px -16px rgba(0,0,0,.65),inset 0 1px 1px rgba(255,255,255,.08)}
+@media(min-width:768px){.card{backdrop-filter:blur(14px)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;border-radius:1rem;min-height:48px;transition:transform .12s,box-shadow .12s}
+.b-pri{background:linear-gradient(#FB923C,#F97316 65%,#EA580C);color:#fff;box-shadow:0 6px 0 #9A3412,0 12px 24px rgba(249,115,22,.3)}
+.b-pri:active{transform:translateY(4px);box-shadow:0 2px 0 #9A3412}
+.b-gl{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:0 5px 0 rgba(0,0,0,.4);color:#fff}
+.b-gl:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.view{display:none;animation:in .3s ease both}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.dock{background:rgba(15,23,42,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.75)}
+.tab[aria-current=page]{background:linear-gradient(135deg,#F97316,#EA580C);color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.4)}
+.seg[aria-pressed=true]{background:#F97316;color:#fff}
+.sel[aria-pressed=true]{border-color:#F97316;background:linear-gradient(160deg,rgba(249,115,22,.15),rgba(15,23,42,.9));box-shadow:0 0 22px rgba(249,115,22,.2)}
+.lb{display:block;font-size:.8rem;font-weight:700;color:#E2E8F0;margin-bottom:.35rem}
+.in{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);border-radius:.85rem;padding:.85rem 1rem;color:#fff;font-size:16px}
+.in:focus{outline:none;border-color:#F97316}
+select.in option{background:#1E293B}
+input[type=date]{color-scheme:dark}
+:focus-visible{outline:3px solid #F97316;outline-offset:2px}
+
+/* Antes e Depois - Estética Canina */
+.ba{position:relative;aspect-ratio:4/3;border-radius:1.25rem;overflow:hidden;touch-action:pan-y;cursor:ew-resize;--p:50%;user-select:none}
+.ba>div{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;width:100%;height:100%}
+.ba .depois{background-image:url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&h=900&q=80')}
+.ba .antes{clip-path:inset(0 calc(100% - var(--p)) 0 0);background-image:url('https://images.unsplash.com/photo-1541599540903-216a46ca1ad0?auto=format&fit=crop&w=1200&h=900&q=80');z-index:2}
+.ba .hd{position:absolute;inset:0 auto 0 var(--p);width:4px;margin-left:-2px;background:#fff;z-index:10;pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,0.5)}
+.ba .hd::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:9999px;background:#fff;color:#EA580C;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,0.35);border:2px solid #F97316}
+.chip{position:absolute;top:.75rem;background:rgba(15,23,42,0.85);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:.75rem;font-weight:700;padding:.3rem .75rem;border-radius:9999px;z-index:20}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="antialiased selection:bg-pet-orange selection:text-white font-sans">
+<div class="bg"></div><div class="rays"></div>
+
+<div class="relative z-10">
+<div class="bg-black/50 border-b border-white/10 text-stone-300 text-center text-xs py-1.5 px-3">Prévia demonstrativa • <span class="text-pet-orange font-bold">RD Digital</span> para Pet Dom Seis Patinhas • Proposta de Site Oficial</div>
+
+<header class="sticky top-0 z-40 px-4 sm:px-6 py-3 border-b border-white/10" style="background:rgba(15,23,42,.95)">
+  <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <!-- LOGO PET DOM SEIS PATINHAS -->
+      <div class="w-11 h-11 bg-gradient-to-tr from-pet-orange to-pet-amber rounded-full flex items-center justify-center p-1.5 shadow-md shrink-0">
+        <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 14c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm-4.5-3.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM12 4c-.83 0-1.5-.67-1.5-1.5S11.17 1 12 1s1.5.67 1.5 1.5S12.83 4 12 4zm-4 1.5c-.83 0-1.5-.67-1.5-1.5S7.17 2.5 8 2.5s1.5.67 1.5 1.5S8.83 5.5 8 5.5zm8 0c-.83 0-1.5-.67-1.5-1.5S15.17 2.5 16 2.5s1.5.67 1.5 1.5S16.83 5.5 16 5.5z"/>
+        </svg>
+      </div>
+      <div class="flex flex-col leading-tight">
+        <strong class="font-serif text-lg sm:text-xl text-white tracking-wide">Pet Dom Seis Patinhas</strong>
+        <span class="text-[9px] uppercase tracking-widest text-pet-orange font-bold">Estética, Clínica & Hotel Pet</span>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-4">
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-bold bg-black/40 p-1.5 rounded-full border border-white/10">
+        <button type="button" data-go="inicio" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Início</button>
+        <button type="button" data-go="diagnostico" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Consulta</button>
+        <button type="button" data-go="servicos" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Serviços</button>
+        <button type="button" data-go="agenda" class="px-4 py-2 rounded-full text-stone-200 hover:text-white transition">Agendar</button>
+      </nav>
+      <div id="uniTop" class="inline-flex rounded-full bg-black/50 p-1 border border-white/15 text-[11px] sm:text-xs font-bold" role="group" aria-label="Unidade"></div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+
+<!-- INÍCIO -->
+<section id="v-inicio" class="view on">
+  <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+    
+    <!-- Coluna Esquerda: Chamada Principal e Atalhos -->
+    <div class="lg:col-span-6 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+      <div class="flex flex-col items-center lg:items-start w-full">
+        <p class="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-pet-orange mb-2">Cuidado de excelência para quem você ama</p>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] lg:leading-[1.1]">
+          Seu pet tratado com <span class="text-pet-orange">carinho e profissionalismo</span>
+        </h1>
+        <p class="text-stone-200 text-sm sm:text-base lg:text-lg mt-3 leading-relaxed max-w-md mx-auto lg:mx-0">
+          Banho e tosa especializado, clínica veterinária, hotel, creche recreativa e boutique pet em Petrópolis, RJ e unidades parceiras.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs mx-auto lg:mx-0">
+          <svg class="w-3.5 h-3.5 text-pet-orange" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+          Avaliação 5.0 estrelas no Google (93 avaliações)
+        </span>
+        
+        <div class="w-full max-w-sm lg:max-w-full space-y-3 mt-6 sm:flex sm:space-y-0 sm:gap-3.5 mx-auto lg:mx-0">
+          <button type="button" data-go="agenda" class="btn b-pri flex-1 py-4 text-base w-full">Agendar Horário</button>
+          <button type="button" data-go="diagnostico" class="btn b-gl flex-1 py-3.5 text-sm w-full">Descobrir Cuidado Ideal</button>
+        </div>
+      </div>
+
+      <!-- Cards de Atalhos -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 w-full max-w-md sm:max-w-full mx-auto">
+        <button type="button" data-go="diagnostico" class="card sm:col-span-2 p-4 text-left flex items-center justify-between gap-3 hover:border-pet-orange/60 transition">
+          <span class="pr-2">
+            <span class="block text-xs font-bold text-pet-orange">Consultoria rápida • 3 perguntas</span>
+            <span class="block font-serif text-lg sm:text-xl font-bold text-white mt-0.5">Perfil de cuidados do pet</span>
+            <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Receba uma recomendação ideal de banho, tosa ou consulta.</span>
+          </span>
+          <span class="text-pet-orange p-2 bg-white/5 rounded-xl shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+            </svg>
+          </span>
+        </button>
+        <button type="button" data-go="servicos" class="card p-4 text-left hover:border-pet-orange/60 transition">
+          <span class="text-pet-orange block mb-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+            </svg>
+          </span>
+          <span class="block font-bold text-white text-sm sm:text-base">Serviços</span>
+          <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Estética, clínica e hotelaria</span>
+        </button>
+        <button type="button" data-go="agenda" class="card p-4 text-left hover:border-pet-orange/60 transition">
+          <span class="text-pet-orange block mb-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+            </svg>
+          </span>
+          <span class="block font-bold text-white text-sm sm:text-base">Agendamento</span>
+          <span class="block text-xs sm:text-sm text-stone-300 mt-0.5">Reserve seu dia em poucos passos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Coluna Direita: Antes & Depois e Unidades -->
+    <div class="lg:col-span-6 space-y-6 w-full max-w-md sm:max-w-full mx-auto">
+      <!-- Arraste e Compare -->
+      <div class="card p-4 sm:p-5">
+        <p class="text-xs font-bold text-pet-orange uppercase tracking-wider">Resultados Reais</p>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mb-3">Arraste e compare</h2>
+        <div id="ba" class="ba" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="depois">
+            <span class="chip" style="right:.6rem">Depois do atendimento</span>
+          </div>
+          <div class="antes">
+            <span class="chip" style="left:.6rem">Antes do atendimento</span>
+          </div>
+          <div class="hd"></div>
+        </div>
+        <p class="text-[11px] sm:text-xs text-stone-300 mt-3 text-center sm:text-left">Arraste a barra para ver a higienização, tosa e revitalização da pelagem.</p>
+      </div>
+
+      <!-- Unidades -->
+      <div class="space-y-3.5">
+        <div class="text-center lg:text-left">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mb-1">Nossas unidades</h2>
+          <p class="text-xs sm:text-sm text-stone-300">Escolha a unidade para ver endereço, horários e agendar.</p>
+        </div>
+        <div id="uniCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        
+        <div class="card overflow-hidden" style="border-width:2px">
+          <div class="min-h-[130px] bg-gradient-to-b from-[#1E293B] via-[#0F172A] to-[#090D16] flex flex-col justify-between p-4 relative bg-cover bg-center" style="background-image: linear-gradient(to bottom, rgba(30,41,59,0.3), rgba(9,13,22,0.95)), url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80')">
+            <span class="self-start px-2.5 py-1 rounded-full bg-black/65 border border-white/15 text-[10px] sm:text-xs font-bold text-stone-200">Pet Dom Seis Patinhas</span>
+            <div class="text-center py-1">
+              <span id="uTag" class="inline-block px-3 py-1 rounded-full bg-black/70 border border-white/15 text-[10px] sm:text-xs font-bold text-pet-orange"></span>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5 bg-black/45 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 text-center sm:text-left">
+              <span class="text-[10px] font-bold text-pet-orange uppercase tracking-wider">Unidade selecionada</span>
+              <h3 id="uTit" class="font-serif text-lg sm:text-xl font-bold text-white"></h3>
+              <p id="uEnd" class="text-xs sm:text-sm font-semibold text-stone-100"></p>
+              <p id="uRef" class="text-[11px] text-pet-orange"></p>
+              <p id="uHor" class="text-[11px] text-stone-300 pt-0.5"></p>
+            </div>
+            <div class="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
+              <button type="button" data-go="agenda" class="btn b-pri px-4 py-2.5 text-xs sm:text-sm w-full">Agendar nessa unidade</button>
+              <a id="uMap" href="#" target="_blank" rel="noopener" class="btn b-gl px-4 py-2 text-xs w-full">Ver rota no Google Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="shareBtn" data-share class="btn b-gl w-full py-3 text-sm">Compartilhar com um tutor</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section id="v-diagnostico" class="view max-w-2xl mx-auto space-y-5">
+  <div>
+    <h2 class="font-serif text-3xl font-bold text-white">Recomendação de cuidados</h2>
+    <p class="text-sm text-stone-300">Responda três perguntas rápidas para saber o melhor cuidado para seu pet.</p>
+  </div>
+  <div id="quiz"></div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="v-servicos" class="view max-w-2xl mx-auto space-y-5">
+  <div class="flex items-end justify-between gap-3">
+    <div>
+      <h2 class="font-serif text-3xl font-bold text-white">Nossos serviços</h2>
+      <p class="text-sm text-stone-300">Selecione para solicitar agendamento.</p>
+    </div>
+    <span class="text-xs text-stone-300 shrink-0">Valores base</span>
+  </div>
+  <div id="servs" class="space-y-3"></div>
+</section>
+
+<!-- AGENDA -->
+<section id="v-agenda" class="view max-w-2xl mx-auto space-y-5">
+  <div>
+    <h2 class="font-serif text-3xl font-bold text-white">Solicitar agendamento</h2>
+    <p class="text-sm text-stone-300">Sua mensagem será enviada pronta para o WhatsApp do pet shop.</p>
+  </div>
+  <div id="resumo" class="card p-4"></div>
+  <form id="agForm" class="card p-6 space-y-4">
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="lb" for="agNome">Seu nome</label><input class="in" id="agNome" required autocomplete="name" placeholder="Ex.: Mariana Silva"></div>
+      <div><label class="lb" for="agPet">Nome do pet</label><input class="in" id="agPet" required placeholder="Ex.: Thor / Mel"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="lb" for="agData">Data preferida</label><input class="in" id="agData" type="date" required></div>
+      <div><span class="lb">Turno de preferência</span><div id="turnos" class="grid grid-cols-3 gap-2.5" role="group" aria-label="Turno"></div></div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="lb" for="agUni">Unidade</label><select class="in" id="agUni"></select></div>
+      <div><label class="lb" for="agServ">Serviço</label><select class="in" id="agServ"></select></div>
+    </div>
+    <div><label class="lb" for="agObs">Observações ou particularidades do pet (opcional)</label><input class="in" id="agObs" placeholder="Ex.: porte médio, dócil, precisa de tosa higiênica"></div>
+    <p class="text-xs text-stone-300">Solicitação sujeita à confirmação de vaga na agenda da unidade.</p>
+    <button type="submit" class="btn b-pri w-full py-4 text-base">Enviar solicitação no WhatsApp</button>
+  </form>
+  <p class="text-center text-xs text-stone-300">Prévia demonstrativa • RD Digital</p>
+</section>
+</main>
+
+<nav id="dock" aria-label="Navegação principal" class="dock lg:hidden fixed left-4 right-4 z-50 max-w-md mx-auto rounded-3xl p-2 flex" style="bottom:calc(1rem + env(safe-area-inset-bottom))"></nav>
+</div>
+
+<script>
+const WPP="5524999999999",NOME="Pet Dom Seis Patinhas",K="petdom_v1";
+const ROTAS=["inicio","diagnostico","servicos","agenda"];
+const FOTOS={
+  antes:"https://images.unsplash.com/photo-1541599540903-216a46ca1ad0?auto=format&fit=crop&w=1200&h=900&q=80",
+  depois:"https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&h=900&q=80"
+};
+const I=p=>`<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const DOCK=[["inicio","Início",'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["diagnostico","Consulta",'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>'],["servicos","Serviços",'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'],["agenda","Agendar",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>']];
+const TURNOS=["Manhã (08h-12h)","Tarde (12h-16h)","Final de tarde (16h-18h)"];
+const UNI={
+ petropolis:{
+  n:"Petrópolis (Centro)",
+  sig:"PET",
+  end:"Rua do Imperador, Centro, Petrópolis - RJ",
+  ref:"Ref.: Próximo ao Obelisco / Praça D. Pedro II",
+  hor:"Terça a Sábado: 08h30 às 18h",
+  tag:"Unidade Central • Petrópolis, RJ",
+  maps:"https://www.google.com/maps/search/?api=1&query=Rua+do+Imperador+Centro+Petropolis+RJ"
+ },
+ itinerante:{
+  n:"Unidade Móvel / Itinerante",
+  sig:"EXP",
+  end:"Atendimento itinerante programado",
+  ref:"Cidades atendidas: Serra Fluminense e Espírito Santo",
+  hor:"Conforme cronograma mensal de visitas",
+  tag:"Unidade Itinerante • Cidades Parceiras",
+  maps:"https://www.instagram.com/petdomseispatinhas/"
+ }
+};
+const SERV=[
+ {id:"banho",e:`<svg class="w-5 h-5 text-pet-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>`,n:"Estética, Banho & Tosa Especializada",d:"Banho com produtos hipoalergênicos, secagem, tosa na máquina ou tesoura e corte de unhas.",p:"A partir de R$ 75"},
+ {id:"vet",e:`<svg class="w-5 h-5 text-pet-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>`,n:"Consulta Veterinária Geral & Vacinas",d:"Exame clínico preventivo, aplicação de vacinas importadas e orientações de saúde.",p:"A partir de R$ 120"},
+ {id:"hotel",e:`<svg class="w-5 h-5 text-pet-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10"/></svg>`,n:"Hotel & Creche Recreativa (Daycare)",d:"Socialização monitorada, atividades lúdicas e hospedagem confortável com supervisão.",p:"Diárias sob consulta",tag:"Mais Recomendado"},
+ {id:"dermato",e:`<svg class="w-5 h-5 text-pet-orange shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"/></svg>`,n:"Terapia Capilar & Dermatologia Pet",d:"Banhos terapêuticos para peles sensíveis, controle de queda e restauração de pelagem.",p:"A partir de R$ 110"}
+];
+const QUIZ=[
+ {k:"tipo",q:"Qual é o tipo do seu pet?",o:[["cao","Cachorro","Cão de qualquer porte"],["gato","Gato","Felino de todas as raças"],["outro","Outro pet","Pequenos animais"]]},
+ {k:"porte",q:"Qual é o porte dele?",o:[["peq","Pequeno","Até 10kg"],["med","Médio","De 10kg a 25kg"],["gra","Grande","Acima de 25kg"]]},
+ {k:"nec",q:"O que ele mais precisa hoje?",o:[["banho","Banho & Tosa","Higiene e pelagem"],["saude","Consulta / Vacina","Check-up de saúde"],["hotel","Creche / Hotel","Hospedagem ou lazer"],["derm","Tratamento de pele","Queda ou coceira"]]}
+];
+const CURV={
+ cao:{t:"Estética especializada para cães e tosa higiênica",d:"Tratamento sob medida para cães, com corte de unhas, limpeza de ouvidos e banho relaxante com soprador silencioso."},
+ gato:{t:"Banho e tosa exclusiva para felinos",d:"Cuidados específicos para gatos, com ambiente tranquilo e profissionais especializados em comportamento felino."},
+ outro:{t:"Atendimento e orientações para pequenos animais",d:"Cuidados, higiene e verificação geral para seu pequeno companheiro."}
+};
+const EST={banho:"Recomendado: Banho & Tosa regular com cronograma de hidratação.",saude:"Recomendado: Consulta clínica preventiva e atualização vacinal.",hotel:"Recomendado: Daycare e socialização em área recreativa monitorada.",derm:"Recomendado: Terapia dermatológica com banho terapêutico específico."};
+const svcFor=a=>a.nec==="banho"?"banho":a.nec==="saude"?"vet":a.nec==="hotel"?"hotel":"dermato";
+const lab=(k,v)=>QUIZ.find(q=>q.k===k).o.find(o=>o[0]===v)[1];
+
+const $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const dataBR=iso=>iso.split("-").reverse().join("/");
+const hojeISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const wpp=t=>{const u=`https://wa.me/${WPP}?text=${encodeURIComponent(t)}`,w=open(u,"_blank");w?w.opener=null:location.href=u};
+
+let S=Object.assign({uni:"petropolis",serv:"banho",dg:null},store.get(K)||{});
+if(!UNI[S.uni])S.uni="petropolis";
+if(!SERV.some(s=>s.id===S.serv))S.serv="banho";
+if(S.dg&&!(S.dg.tipo in CURV&&S.dg.nec in EST))S.dg=null;
+const persist=()=>store.set(K,S);
+let turno=0,qz={i:S.dg?QUIZ.length:0,a:S.dg||{}};
+
+/* ===== Estrutura ===== */
+$("dock").innerHTML=DOCK.map(([r,l,p])=>`<button type="button" id="dock-${r}" data-go="${r}" class="tab flex-1 py-2.5 rounded-2xl flex flex-col items-center gap-1 text-stone-200">${I(p)}<span class="text-xs font-bold">${l}</span></button>`).join("");
+$("agUni").innerHTML=Object.entries(UNI).map(([k,u])=>`<option value="${k}">${u.n}</option>`).join("");
+$("agServ").innerHTML=SERV.map(s=>`<option value="${s.id}">${s.n}</option>`).join("");
+$("turnos").innerHTML=TURNOS.map((t,i)=>`<button type="button" class="sel btn b-gl py-3 text-xs" data-turno="${i}" aria-pressed="${i===turno}">${["Manhã","Tarde","Fim de tarde"][i]}</button>`).join("");
+$("servs").innerHTML=SERV.map(s=>`<article class="card p-4 flex items-center justify-between gap-3"><div class="flex gap-3 items-start min-w-0">${s.e}<div class="min-w-0"><h3 class="font-serif text-base font-bold text-white">${s.n}</h3><p class="text-sm text-stone-300 mt-0.5">${s.d}</p>${s.tag?`<span class="inline-block mt-1.5 text-xs font-bold text-rosa-300 bg-orange-500/15 px-2 py-0.5 rounded-full">${s.tag}</span>`:""}</div></div><div class="shrink-0 text-right space-y-2"><div class="text-sm font-extrabold text-pet-orange">${s.p}</div><button type="button" data-serv="${s.id}" class="btn b-pri px-4 py-2 text-xs" style="min-height:40px">Agendar</button></div></article>`).join("");
+$("agData").value=$("agData").min=hojeISO();
+$("agUni").onchange=e=>{S.uni=e.target.value;persist();renderUni()};
+$("agServ").onchange=e=>{S.serv=e.target.value;persist();renderResumo()};
+
+/* ===== Unidade e resumo ===== */
+function renderUni(){
+ const u=UNI[S.uni];
+ $("uniTop").innerHTML=Object.entries(UNI).map(([k,x])=>`<button type="button" class="seg px-2.5 sm:px-3 py-1.5 rounded-full text-stone-200 whitespace-nowrap" data-uni="${k}" aria-pressed="${k===S.uni}">${x.n}</button>`).join("");
+ $("uniCards").innerHTML=Object.entries(UNI).map(([k,x])=>`<button type="button" class="sel card text-left p-3.5" data-uni="${k}" aria-pressed="${k===S.uni}"><span class="flex items-center justify-between gap-1 mb-1"><span class="font-serif font-bold text-base text-white">${x.n}</span><span class="text-[11px] font-bold text-pet-orange bg-orange-500/20 px-2 py-0.5 rounded-full">${x.sig}</span></span><span class="block text-xs text-stone-200 leading-snug">${x.end}</span><span class="block text-[11px] text-stone-300 mt-1">${x.hor}</span></button>`).join("");
+ $("uTag").textContent=u.tag;
+ $("uTit").textContent="Unidade "+u.n;
+ $("uEnd").textContent=u.end;
+ $("uRef").textContent=u.ref;
+ $("uHor").textContent=u.hor;
+ $("uMap").href=u.maps;
+ $("agUni").value=S.uni;
+ renderResumo();
+}
+function renderResumo(){
+ const s=SERV.find(x=>x.id===S.serv),d=S.dg,u=UNI[S.uni];
+ $("resumo").innerHTML=`<span class="text-xs font-bold text-pet-orange">Seu pedido</span><p class="text-white font-semibold mt-1">${s.n}</p><p class="text-sm text-stone-300">Unidade ${u.n} • ${u.end}${d?` • Pet: ${lab("tipo",d.tipo)}`:""}</p>${d?"":`<button type="button" data-go="diagnostico" class="text-sm font-bold text-pet-orange underline mt-2">Fazer o diagnóstico de cuidados do pet (opcional)</button>`}`;
+ $("agServ").value=S.serv;
+}
+
+/* ===== Diagnóstico ===== */
+function renderQuiz(){
+ const box=$("quiz"),n=QUIZ.length;
+ if(qz.i>=n){
+  const a=qz.a,c=CURV[a.tipo],s=SERV.find(x=>x.id===svcFor(a));
+  box.innerHTML=`<div class="card p-6 space-y-4"><div><span class="text-xs font-bold text-pet-orange">Recomendação personalizada</span><h2 id="qH" tabindex="-1" class="font-serif text-2xl font-bold text-white mt-0.5">${c.t}</h2></div><p class="text-sm text-stone-200 leading-relaxed">${c.d}</p><p class="text-sm text-stone-200 bg-black/35 border border-white/10 rounded-xl p-3">${EST[a.nec]}</p><div class="bg-black/45 border border-pet-orange/40 rounded-2xl p-4"><span class="text-xs font-bold text-pet-orange">Serviço sugerido</span><p class="text-white font-semibold mt-0.5">${s.n} <span class="text-pet-orange">• ${s.p}</span></p></div><button type="button" data-serv="${s.id}" class="btn b-pri w-full py-4 text-sm">Agendar este serviço</button><button type="button" data-restart class="btn b-gl w-full py-3 text-sm">Refazer perguntas</button></div>`;
+ }else{
+  const q=QUIZ[qz.i];
+  box.innerHTML=`<div class="card p-6"><div class="h-1.5 rounded-full bg-white/10 mb-4"><div class="h-full rounded-full bg-pet-orange" style="width:${qz.i/n*100}%"></div></div><span class="text-xs font-bold text-pet-orange">Pergunta ${qz.i+1} de ${n}</span><h2 id="qH" tabindex="-1" class="font-serif text-2xl font-bold text-white mt-1 mb-4">${q.q}</h2><div class="grid grid-cols-2 gap-2.5">${q.o.map(o=>`<button type="button" data-ans="${q.k}:${o[0]}" class="btn b-gl flex-col p-4 text-center"><span class="text-sm font-bold text-white">${o[1]}</span><span class="text-xs text-pet-orange mt-1" style="font-weight:700">${o[2]}</span></button>`).join("")}</div>${qz.i>0?`<button type="button" data-qback class="mt-4 text-sm font-bold text-stone-200 underline">Voltar</button>`:""}</div>`;
+ }
+ const h=$("qH");h&&h.focus({preventScroll:true});
+}
+
+/* ===== Navegação ===== */
+function show(r){
+ if(!ROTAS.includes(r))r="inicio";
+ ROTAS.forEach(x=>{$("v-"+x).classList.toggle("on",x===r);$("dock-"+x).setAttribute("aria-current",x===r?"page":"false")});
+ scrollTo(0,0);
+ if(r==="diagnostico")renderQuiz();
+}
+const go=r=>location.hash.slice(1)===r?show(r):(location.hash=r);
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+async function compartilhar(){
+ const d={title:NOME,text:"Conheça o Pet Dom Seis Patinhas: Pet Shop, Estética e Clínica em Petrópolis, RJ.",url:location.href.split("#")[0]};
+ if(navigator.share){try{await navigator.share(d)}catch{}}
+ else{try{await navigator.clipboard.writeText(d.url);$("shareBtn").textContent="Link copiado"}catch{}}
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-go],[data-uni],[data-serv],[data-turno],[data-ans],[data-qback],[data-restart],[data-share]");
+ if(!t)return;
+ const d=t.dataset;
+ if(d.go)go(d.go);
+ else if(d.uni){S.uni=d.uni;persist();renderUni()}
+ else if(d.serv){S.serv=d.serv;persist();renderResumo();go("agenda")}
+ else if(d.turno!==undefined){turno=+d.turno;$$("[data-turno]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.turno===turno))}
+ else if(d.ans){const[k,v]=d.ans.split(":");qz.a[k]=v;qz.i++;if(qz.i>=QUIZ.length){S.dg=Object.assign({},qz.a);S.serv=svcFor(S.dg);persist();renderUni()}renderQuiz()}
+ else if(t.hasAttribute("data-qback")){qz.i=Math.max(0,qz.i-1);renderQuiz()}
+ else if(t.hasAttribute("data-restart")){qz={i:0,a:{}};S.dg=null;persist();renderUni();renderQuiz()}
+ else if(t.hasAttribute("data-share"))compartilhar();
+});
+
+/* ===== Agendamento ===== */
+$("agForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const s=SERV.find(x=>x.id===$("agServ").value),u=UNI[$("agUni").value];
+ const m=[`Olá! Vim pela prévia do site do *${NOME}* e gostaria de agendar um horário:`,"",`Tutor: *${$("agNome").value.trim()}*`,`Nome do Pet: *${$("agPet").value.trim()}*`,`Unidade: *${u.n}*`,`Serviço: *${s.n}*`,`Data preferida: *${dataBR($("agData").value)} (${TURNOS[turno]})*`];
+ const d=S.dg;
+ if(d)m.push(`Perfil do pet: ${lab("tipo",d.tipo)}, porte ${lab("porte",d.porte).toLowerCase()}`);
+ const o=$("agObs").value.trim();if(o)m.push(`Observações: ${o}`);
+ wpp(m.join("\n"));
+});
+
+/* ===== Antes/depois ===== */
+{const ba=$("ba");let on=false;
+ const set=p=>{p=Math.max(0,Math.min(100,p));ba.style.setProperty("--p",p+"%");ba.setAttribute("aria-valuenow",Math.round(p))};
+ const at=x=>{const b=ba.getBoundingClientRect();set((x-b.left)/b.width*100)};
+ ba.addEventListener("pointerdown",e=>{on=true;ba.setPointerCapture(e.pointerId);at(e.clientX)});
+ ba.addEventListener("pointermove",e=>on&&at(e.clientX));
+ ba.addEventListener("pointerup",()=>on=false);
+ ba.addEventListener("pointercancel",()=>on=false);
+}
+
+renderUni();show(location.hash.slice(1));
+</script>
+</body>
+</html>
